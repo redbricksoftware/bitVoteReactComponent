@@ -28,8 +28,19 @@ export function BitvoteEditor({ bitvoteId, className }: BitvoteEditorProps) {
   if (error) return <div className="bitvote-rounded bitvote-bg-red-50 bitvote-p-3 bitvote-text-sm bitvote-text-red-700">{error}</div>
   if (!bitvote) return null
 
+  const handleCopyId = () => {
+    navigator.clipboard.writeText(bitvoteId)
+  }
+
   return (
     <div className={`bitvote-flex bitvote-flex-col bitvote-gap-4 ${className ?? ''}`}>
+      <div className="bitvote-flex bitvote-items-center bitvote-gap-2 bitvote-rounded bitvote-bg-gray-50 bitvote-px-3 bitvote-py-2">
+        <span className="bitvote-text-xs bitvote-font-medium bitvote-text-gray-500">ID:</span>
+        <code className="bitvote-text-xs bitvote-font-mono bitvote-text-gray-700">{bitvoteId}</code>
+        <button onClick={handleCopyId} className="bitvote-rounded bitvote-bg-gray-200 bitvote-px-2 bitvote-py-0.5 bitvote-text-xs bitvote-text-gray-600 hover:bitvote-bg-gray-300">
+          Copy
+        </button>
+      </div>
       <div className="bitvote-flex bitvote-flex-col bitvote-gap-3">
         <div className="bitvote-flex bitvote-flex-col bitvote-gap-1">
           <label htmlFor="bitvote-edit-name" className="bitvote-text-sm bitvote-font-medium bitvote-text-gray-700">Name</label>
