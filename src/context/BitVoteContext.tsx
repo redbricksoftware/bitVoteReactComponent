@@ -129,6 +129,8 @@ export function BitVoteProvider({ apiUrl, token, children }: BitVoteProviderProp
       authDispatch({ type: 'LOGIN_START' })
       try {
         const tokens = await client.post<AuthTokens>('/v1/auth/login', { email, password })
+        client.setAccessToken(tokens.accessToken)
+        client.setRefreshToken(tokens.refreshToken)
         authDispatch({
           type: 'LOGIN_SUCCESS',
           payload: {
@@ -155,6 +157,8 @@ export function BitVoteProvider({ apiUrl, token, children }: BitVoteProviderProp
           password,
           displayName,
         })
+        client.setAccessToken(tokens.accessToken)
+        client.setRefreshToken(tokens.refreshToken)
         authDispatch({
           type: 'LOGIN_SUCCESS',
           payload: {

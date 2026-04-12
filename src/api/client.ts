@@ -64,10 +64,6 @@ export class ApiClient {
       throw new NetworkError(err instanceof Error ? err.message : 'Network request failed')
     }
 
-    if (response.status === 204) {
-      return undefined as T
-    }
-
     if (response.status === 401) {
       this.onAuthError?.()
       const errorBody = await response.json().catch(() => ({ message: 'Unauthorized' }))
@@ -79,7 +75,11 @@ export class ApiClient {
       throw new ApiError(errorBody.message ?? 'Request failed', response.status)
     }
 
-    return response.json()
+    const text = await response.text()
+    if (!text) {
+      return null as T
+    }
+    return JSON.parse(text)
   }
 
   get<T>(path: string): Promise<T> {

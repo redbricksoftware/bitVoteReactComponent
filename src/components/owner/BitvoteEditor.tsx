@@ -9,6 +9,8 @@ export function BitvoteEditor({ bitvoteId, className }: BitvoteEditorProps) {
   const { bitvote, isLoading, error, refetch } = useBitvoteDetail(bitvoteId)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
+  const [copied, setCopied] = useState(false)
+  const copyTimeout = useRef<ReturnType<typeof setTimeout>>()
 
   useEffect(() => {
     if (bitvote) { setName(bitvote.name); setDescription(bitvote.description ?? '') }
@@ -27,9 +29,6 @@ export function BitvoteEditor({ bitvoteId, className }: BitvoteEditorProps) {
   if (isLoading) return <div className="bitvote-text-sm bitvote-text-gray-500">Loading...</div>
   if (error) return <div className="bitvote-rounded bitvote-bg-red-50 bitvote-p-3 bitvote-text-sm bitvote-text-red-700">{error}</div>
   if (!bitvote) return null
-
-  const [copied, setCopied] = useState(false)
-  const copyTimeout = useRef<ReturnType<typeof setTimeout>>()
 
   const handleCopyId = () => {
     navigator.clipboard.writeText(bitvoteId)
