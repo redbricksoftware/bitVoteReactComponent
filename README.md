@@ -10,6 +10,21 @@ npm install bitvote-react
 
 **Peer dependencies:** `react >= 18.0.0` and `react-dom >= 18.0.0`
 
+## Prerequisites
+
+This library is a frontend component layer that requires the [BitVote API](../bitVote) backend to be running. See the [BitVote API README](../bitVote/README.md) for setup instructions. The `apiUrl` prop on `<BitVoteProvider>` should point to the running backend (e.g., `http://localhost:3000` for local development).
+
+## Authentication
+
+The library includes built-in authentication components (`AuthGate`, `LoginForm`, `RegisterForm`) that handle user registration and login against the BitVote API. The auth flow works as follows:
+
+1. **Registration** — Users provide email, password, and display name. The API returns a JWT access token (15min expiry) and a refresh token (7 day expiry).
+2. **Login** — Returns the same token pair.
+3. **Token management** — The internal API client automatically includes the access token as a `Bearer` header on all requests. On `401` responses, it attempts to refresh the token using the stored refresh token.
+4. **Pre-authenticated users** — If your app manages auth externally, pass a valid access token via the `token` prop on `<BitVoteProvider>` to skip the login flow.
+
+The composed components (`BitVoteVoter`, `BitVoteOwner`) wrap their content in `AuthGate`, so unauthenticated users are automatically shown a login/register form.
+
 ## Quick Start
 
 ```tsx
@@ -19,7 +34,7 @@ import 'bitvote-react/styles.css'
 // Voter experience — participants compare items pairwise
 function VoterApp() {
   return (
-    <BitVoteProvider apiUrl="https://api.example.com">
+    <BitVoteProvider apiUrl="http://localhost:3000">
       <BitVoteVoter bitvoteId="abc-123" />
     </BitVoteProvider>
   )
@@ -28,7 +43,7 @@ function VoterApp() {
 // Owner experience — create and manage polls
 function OwnerApp() {
   return (
-    <BitVoteProvider apiUrl="https://api.example.com">
+    <BitVoteProvider apiUrl="http://localhost:3000">
       <BitVoteOwner />
     </BitVoteProvider>
   )
