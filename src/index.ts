@@ -1,3 +1,5 @@
+import './styles.css'
+
 // Provider
 export { BitVoteProvider } from './context/BitVoteContext'
 
